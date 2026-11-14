@@ -16,9 +16,9 @@ Branch: `feat/hourly-rainfall-explorer`. Delivery: single coherent feature branc
 
 
 ## Tasks
-- T1 | S1,S2,S4 | delegated, parallel backend unit (`weather-detail.mjs`) | complete in source; syntax and independent static review passed | commit pending.
-- T2 | S1,S2,S3,S4 | delegated, parallel frontend unit (`public/explore.js`, `public/explore.css`) | complete in source; syntax and independent static review passed | commit pending.
-- T3 | S1–S4 | inline integration, official geometry, annual statistics and docs; independent static verifier | complete in source; syntax and independent static review passed | commit pending.
+- T1 | S1,S2,S4 | delegated, parallel backend unit (`weather-detail.mjs`) | complete in source; syntax and independent static review passed | `78c55cd` (shared coherent feature commit).
+- T2 | S1,S2,S3,S4 | delegated, parallel frontend unit (`public/explore.js`, `public/explore.css`) | complete in source; syntax and independent static review passed | `78c55cd` (shared coherent feature commit).
+- T3 | S1–S4 | inline integration, official geometry, annual statistics and docs; independent static verifier | complete in source; syntax and independent static review passed | `78c55cd` (shared coherent feature commit).
 
 ## Log
 - L1: User request: "Mira si está la información separada por horas y demás y mete mucho más detalle. Por horas, incluso si puedes meter un mapita de Madrid y que se vea dónde ha llovido y eso estaría mucho más guapo. En plan, crea cosas visuales, separa, mete datos, estadísticas, etcétera."
@@ -32,3 +32,5 @@ Branch: `feat/hourly-rainfall-explorer`. Delivery: single coherent feature branc
 - L7: Independent static reviewer found four bounded issues: keyboard date drill-down, invisible isolated points across null gaps, unsupported first archive date in ranking, and fixed-SVG mobile label scaling. One correction batch added explicit click/Enter activation + explorer focus, isolated observation dots, noninteractive unsupported ranked dates, responsive chart/map coordinate systems and reduced mobile tick density. No runtime checks were added.
 
 - L8: Narrow independent reinspection confirmed all four original findings resolved; S1–S4 statically covered. Final verification intentionally excludes functional tests, live weather calls and visual/browser acceptance. Impeccable detector returned [] before the correction batch; no second detector per skill. Risk items 3 (shared annual UI integration) and 4 (async ordering/cache coalescing); review is static, not runtime acceptance. No unrelated `.atl/` changes included. Engram mirror remains pending because runtime session attribution is unavailable; no memory writes attempted.
+
+- L9: T1–T3 delivered together in `78c55cd` (`feat: add hourly rain explorer and Madrid model map`), 15 files and 1,953 additions / 8 deletions. Cohesive commit includes backend, client contracts, integration, licensed geometry and docs. Five JS syntax checks and staged whitespace checks passed; staged known-secret-marker scan had zero findings. No push, deployment, functional suite or browser run. Follow-up documentation commit records this evidence.
