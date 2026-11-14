@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- THESIS: The year is a weather atlas, not a stack of dashboard cards.
+OWN-WORLD: Cool paper, midnight-blue binding, seven-column rain marks, system sans.
+STORY: Read the count, see its distribution, inspect a day, understand the source.
+FIRST VIEWPORT: Compact masthead above a blue summary rail and a twelve-month atlas.
+FORM: Meteorological atlas, grounded direction 4; seed 3edad988. Persistent key and detail strip. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d58">
+  <meta name="description" content="A day-by-day rainfall calendar for Madrid. Explore rainy days, monthly totals and historical weather, with a clear source for every number.">
+  <title>Madrid Rain — A year, drop by drop</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#calendar">Skip to rainfall calendar</a>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Madrid Rain home"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1C9 7 3 12 3 18a9 9 0 0 0 18 0C21 12 15 7 12 1Z"/></svg>madrid rain<span class="brand-dot">.</span></a>
+      <span class="masthead-note">A little record of the weather.</span>
+      <a class="method-link" href="#method">About the data <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div><p class="place">Madrid, Spain <span aria-hidden="true">·</span> 40.42° N, 3.70° W</p><h1>A year, drop by drop.</h1><p class="intro">The days it rained. And all the days in between.</p></div>
+        <div class="year-control"><label for="year">Explore a year</label><div class="year-input"><button id="previous" aria-label="Previous year" disabled>←</button><select id="year" aria-label="Year" disabled><option>Loading…</option></select><button id="next" aria-label="Next year" disabled>→</button></div></div>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite">Opening the weather archive…</div>
+      <div id="error" class="error" role="alert" hidden><div><strong>The archive is taking a rain check.</strong><p id="error-message"></p></div><button id="retry">Try again <span aria-hidden="true">↻</span></button></div>
+      <div class="atlas" id="atlas" aria-busy="true">
+        <aside class="summary" aria-label="Year summary">
+          <div class="summary-top"><span class="summary-label">The rain count</span><span id="summary-year">—</span></div>
+          <p class="count-line"><strong id="rain-count">—</strong><span>rainy days</span></p>
+          <p id="coverage" class="coverage">Waiting for the historical record.</p>
+          <div class="rain-ratio" aria-hidden="true"><span id="rain-ratio-fill"></span></div>
+          <p id="ratio-label" class="ratio-label">Only days with data are counted.</p>
+          <dl class="metrics"><div><dt>Total rainfall</dt><dd id="rain-total">—</dd></div><div><dt>Wettest day</dt><dd id="wettest">—</dd></div><div><dt>Latest rainy day</dt><dd id="latest">—</dd></div></dl>
+          <div class="threshold"><label for="threshold">What counts as a rainy day?</label><select id="threshold"><option value="0.1">At least 0.1 mm · includes light drizzle</option><option value="1">At least 1 mm · light rain or more</option></select><p>The threshold changes the count, not the rainfall totals.</p></div>
+          <div class="summary-bottom"><span class="small-drop" aria-hidden="true">◒</span><p>Some days make you<br>take the long way home.</p></div>
+        </aside>
+        <section class="calendar-section" aria-labelledby="calendar-title">
+          <div class="section-heading"><div><h2 id="calendar-title">The shape of the year</h2><p>One square, one day. Deeper blue, more rain.</p></div><span id="period" class="period">Historical archive</span></div>
+          <div id="calendar" class="calendar" tabindex="-1"></div>
+          <div class="legend" aria-label="Daily rainfall legend"><span><i class="dry"></i>Under 0.1 mm</span><span><i class="light"></i>0.1–&lt;1 mm</span><span><i class="medium"></i>1–&lt;5 mm</span><span><i class="heavy"></i>5–&lt;15 mm</span><span><i class="intense"></i>15+ mm</span><span><i class="missing"></i>No data / pending</span><span><i class="future"></i>Future</span></div>
+          <div class="day-detail"><span class="detail-mark" aria-hidden="true">↳</span><div><strong id="detail-date">Look a little closer.</strong><p id="detail-rain">Select a day to see its rainfall. Use arrow keys within a month.</p></div></div>
+        </section>
+      </div>
+      <section class="monthly-section" aria-labelledby="monthly-title"><div class="section-heading"><div><h2 id="monthly-title">Rain has its seasons.</h2><p>Total rainfall by month <span aria-hidden="true">·</span> millimetres</p></div><p id="monthly-note" class="period">Available days only</p></div><div id="monthly" class="monthly-chart" aria-label="Monthly rainfall totals"></div></section>
+      <section class="method" id="method"><div><span class="method-label">A note on the numbers</span><h2>A weather record.<br>Not a forecast.</h2></div><div class="method-copy"><p>Daily rain estimates for central Madrid from <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noreferrer">Open-Meteo</a>, using the ERA5 reanalysis model. These are historical estimates for a grid cell, not certified measurements from a weather station or every neighbourhood.</p><p>A rainy day has at least <strong id="method-threshold">0.1 mm</strong> of rain. Snow is excluded. Dates follow Madrid’s local time. ERA5 arrives about five days late; this app leaves a six-day buffer and never treats missing records as dry days.</p><p class="source-meta" id="source-meta">Source: Open-Meteo · Copernicus / ECMWF ERA5 · CC BY 4.0</p><a id="source-link" hidden target="_blank" rel="noreferrer">View the source data ↗</a></div></section>
+    </main>
+    <footer><span>Made for looking back, not guessing ahead.</span><span>Madrid Rain <span aria-hidden="true">↗</span></span></footer>
+  </div>
+  <noscript><p class="noscript">Please enable JavaScript to load the rainfall archive and calendar.</p></noscript>
+</body>
+</html>
