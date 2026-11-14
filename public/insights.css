@@ -1,0 +1,83 @@
+.annual-insights {
+  margin: 38px 0;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--line);
+}
+.insights-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 30px 0 12px;
+}
+.insights-stats dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.insights-stats dd {
+  margin: 8px 0 0;
+  font-size: 27px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.insights-stats .insight-note {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.insights-footnote, .insights-cumulative figcaption, .insights-empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.insights-empty { margin-top: 22px; }
+.insights-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 40px;
+  margin-top: 36px;
+}
+.insights-body h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.insights-cumulative { margin: 0; }
+.insights-cumulative svg { width: 100%; display: block; }
+.insight-gridline { stroke: var(--line); stroke-width: 1; }
+.insight-axis { fill: var(--muted); font-size: 11px; }
+.insight-line { stroke: var(--heavy); stroke-width: 3; fill: none; stroke-linejoin: round; }
+.insight-endpoint { fill: var(--blue); }
+.rain-ranking-list { padding: 0; list-style: none; margin: 12px 0; }
+.rank-day {
+  display: grid;
+  grid-template-columns: 24px 1fr auto 16px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+.rank-position, .rank-arrow { color: var(--muted); }
+.rank-day strong { font-variant-numeric: tabular-nums; }
+.detail-open { padding: 8px 14px; margin-left: auto; font-size: 12px; white-space: nowrap; }
+.section-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 25px; font-size: 12px; }
+.section-nav a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--line); }
+.section-nav a:hover { border-color: var(--blue); }
+@media (max-width: 900px) {
+  .insights-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insights-body { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 480px) {
+  .insights-stats { gap: 24px 16px; }
+  .insights-stats dd { font-size: 23px; }
+  .day-detail { flex-wrap: wrap; }
+  .detail-open { margin-left: 0; width: 100%; }
+}

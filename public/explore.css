@@ -1,0 +1,685 @@
+#rain-explorer {
+  padding: 40px 0 36px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.rain-explorer-head, .rain-report-mast, .rain-chart-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.rain-explorer-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rain-explorer-head h2 {
+  font-size: 32px;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  font-weight: 620;
+}
+
+.rain-explorer-head p, .rain-chart-head p, .rain-spatial-heading p {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rain-date-form {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex: none;
+}
+
+.rain-date-form label, .rain-cell-control, .rain-period-control {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rain-date-form input, .rain-report select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.rain-date-form input {
+  width: 10.5rem;
+  color-scheme: light;
+}
+
+.rain-date-form input:disabled {
+  opacity: .55;
+}
+
+.rain-date-form input:focus-visible {
+  outline: 3px solid #cb7427;
+  outline-offset: 4px;
+}
+
+.rain-primary, .rain-explorer-error button {
+  padding: 0 15px;
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.rain-primary, .rain-primary:hover:not(:disabled) {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.rain-primary:hover:not(:disabled) {
+  background: #245672;
+}
+
+.rain-primary:active:not(:disabled) {
+  background: #102e43;
+}
+
+.rain-primary span {
+  margin-left: .4em;
+}
+
+.rain-explorer-status {
+  margin: 17px 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rain-explorer-status[data-state="stale"], .rain-explorer-status[data-state="error"] {
+  color: #743e18;
+}
+
+.rain-explorer-status[data-state="loading"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--heavy);
+  vertical-align: .12em;
+}
+
+.rain-explorer-error {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid #debd9f;
+  border-radius: var(--radius);
+  background: #fff7ee;
+  color: #743e18;
+  font-size: 14px;
+}
+
+.rain-report {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.rain-report-mast {
+  padding: 20px 28px;
+  border-radius: 11px 11px 0 0;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.rain-report-context, .rain-report-mast .rain-cell-control {
+  color: #d2e1ea;
+  font-size: 12px;
+}
+
+.rain-report-date {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.026em;
+  line-height: 1.25;
+}
+
+.rain-report-mast select {
+  border-color: #bfd2df;
+}
+
+.rain-report-mast select:disabled {
+  opacity: 1;
+  appearance: none;
+  background: #214862;
+  border-color: #66869c;
+  color: var(--white);
+}
+
+.rain-hourly-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: #edf3f6;
+  font-variant-numeric: tabular-nums;
+}
+
+.rain-hourly-stats > div {
+  min-width: 0;
+  padding: 0 16px;
+  border-left: 1px solid #cfdee6;
+}
+
+.rain-hourly-stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.rain-hourly-stats dt, .rain-hourly-stats small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rain-hourly-stats dd {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 580;
+  letter-spacing: -.025em;
+  line-height: 1.24;
+}
+
+.rain-hourly-stats small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.rain-hourly-figure, .rain-spatial, .rain-hour-table {
+  margin: 0;
+  padding: 23px 28px;
+}
+
+.rain-chart-head h3, .rain-spatial-heading h3 {
+  font-size: 18px;
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.rain-plot-legend, .rain-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 14px 0 10px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rain-plot-legend span, .rain-map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rain-plot-legend i, .rain-map-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.rain-legend-bar, .rain-plot-bar {
+  background: var(--medium);
+  fill: var(--medium);
+}
+
+.rain-plot-legend .rain-legend-line {
+  height: 2px;
+  background: var(--blue);
+}
+
+.rain-plot-legend .rain-legend-gap {
+  width: 0;
+  margin: 0 4px;
+  border-left: 2px dashed #738896;
+  border-radius: 0;
+}
+
+.rain-plot-host {
+  min-width: 0;
+}
+
+.rain-plot, .rain-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.rain-plot text, .rain-map-svg text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.rain-plot .rain-plot-total-label {
+  fill: var(--blue);
+}
+
+.rain-plot-rule, .rain-map-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.rain-plot-mark {
+  fill: #e8f0f5;
+}
+
+.rain-plot-bar-active {
+  fill: var(--heavy);
+}
+
+.rain-plot-zero {
+  fill: var(--heavy);
+}
+
+.rain-plot-missing {
+  stroke: #738896;
+  stroke-dasharray: 3 4;
+}
+
+.rain-plot-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.7;
+}
+
+.rain-plot-line-partial {
+  stroke-dasharray: 3 3;
+}
+
+.rain-plot-hit, .rain-map-hit {
+  fill: transparent;
+}
+
+.rain-plot-hit[data-selectable], .rain-map-marker {
+  cursor: pointer;
+}
+
+.rain-plot-hit[data-selectable]:hover {
+  fill: #173d5810;
+}
+
+.rain-plot .rain-plot-empty {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--white);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.rain-chart-caption, .rain-spatial figcaption, .rain-map-values > p, .rain-source-note,
+.rain-spatial-unavailable {
+  max-width: 73ch;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.rain-spatial {
+  border-top: 1px solid var(--line);
+}
+
+.rain-spatial-heading {
+  margin-bottom: 14px;
+}
+
+.rain-spatial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.rain-map-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.rain-map-host {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #f0f5f8;
+}
+
+.rain-map-message {
+  padding: 36px 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rain-map-outline {
+  fill: #dce9f0;
+  stroke: #6b8b9e;
+  stroke-width: 1.3;
+}
+
+.rain-map-grid {
+  stroke: #cfdee6;
+}
+
+.rain-map-svg .rain-map-ink, .rain-map-svg .rain-map-central {
+  fill: var(--ink);
+}
+
+.rain-map-north {
+  fill: var(--ink);
+}
+
+.rain-map-scale {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.rain-map-point {
+  stroke: #688595;
+  stroke-width: 1;
+}
+
+.rain-map-partial {
+  stroke: var(--ink);
+  stroke-dasharray: 2 2;
+  stroke-width: 1.7;
+}
+
+.rain-map-marker:hover .rain-map-point {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.rain-map-selected {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.rain-map-svg .rain-map-number {
+  fill: var(--ink);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.rain-map-svg .rain-map-number-heavy, .rain-map-svg .rain-map-number-intense {
+  fill: var(--white);
+}
+
+.rain-map-svg .rain-map-central {
+  font-weight: 700;
+  font-size: 12px;
+  stroke: #f0f5f8;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.rain-map-legend i, .rain-cell-number {
+  border: 1px solid #91a5af;
+}
+
+.rain-level-dry {
+  fill: var(--dry);
+  background: var(--dry);
+}
+
+.rain-level-light {
+  fill: var(--light);
+  background: var(--light);
+}
+
+.rain-level-medium {
+  fill: var(--medium);
+  background: var(--medium);
+}
+
+.rain-level-heavy {
+  fill: #326d8e;
+  background: #326d8e;
+  color: var(--white);
+}
+
+.rain-level-intense {
+  fill: var(--intense);
+  background: var(--intense);
+  color: var(--white);
+}
+
+.rain-level-missing {
+  fill: var(--white);
+  background: var(--white);
+  border-style: dashed;
+}
+
+.rain-map-legend .rain-level-partial, .rain-cell-partial {
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
+.rain-level-partial {
+  background: var(--light);
+}
+
+.rain-map-point.rain-level-missing {
+  stroke: var(--muted);
+  stroke-dasharray: 3 2;
+  stroke-width: 1.5;
+}
+
+.rain-map-figure figcaption p + p {
+  margin-top: 5px;
+}
+
+.rain-map-values > p {
+  margin-top: 9px;
+}
+
+.rain-map-values table, .rain-hour-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rain-map-values caption, .rain-hour-table caption {
+  padding-bottom: 7px;
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rain-map-values thead th, .rain-hour-table thead th {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.rain-map-values thead th:first-child, .rain-hour-table thead th:first-child {
+  text-align: left;
+}
+
+.rain-map-values tbody td, .rain-hour-table tbody td,
+.rain-map-values tbody th, .rain-hour-table tbody th {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rain-map-values tbody td, .rain-hour-table tbody td {
+  padding-left: 6px;
+  text-align: right;
+}
+
+.rain-map-values tbody button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 6px;
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rain-map-values tbody button[aria-pressed="true"] {
+  border-color: #bbcfdc;
+  background: #e8f0f5;
+}
+
+.rain-map-values small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.rain-cell-number {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rain-hour-table {
+  border-top: 1px solid var(--line);
+}
+
+.rain-hour-table summary {
+  width: fit-content;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rain-hour-table table {
+  max-width: 760px;
+  margin-top: 14px;
+}
+
+.rain-hour-table tbody th {
+  padding: 8px 0;
+  font-weight: 450;
+  text-align: left;
+}
+
+.rain-source-note {
+  max-width: none;
+  padding: 14px 28px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 11px 11px;
+  background: #f5f8fa;
+}
+
+.rain-source-note p {
+  max-width: 73ch;
+}
+
+.rain-source-note p + p {
+  margin-top: 5px;
+}
+
+@media (max-width: 820px) {
+  .rain-spatial-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  #rain-explorer {
+    padding-top: 29px;
+  }
+
+  .rain-explorer-head, .rain-report-mast, .rain-chart-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rain-explorer-head h2 {
+    font-size: 26px;
+  }
+
+  .rain-date-form {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .rain-report-mast, .rain-hourly-figure, .rain-spatial, .rain-hour-table, .rain-source-note {
+    padding: 15px;
+  }
+
+  .rain-report-date {
+    font-size: 20px;
+  }
+
+  .rain-hourly-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 14px;
+  }
+
+  .rain-hourly-stats > div {
+    padding: 11px 10px;
+    border-left: 0;
+  }
+
+  .rain-hourly-stats > div:first-child {
+    padding-left: 10px;
+  }
+
+  .rain-hourly-stats > div:nth-child(even) {
+    border-left: 1px solid #cfdee6;
+  }
+
+  .rain-hourly-stats > div:nth-child(n+3) {
+    border-top: 1px solid #cfdee6;
+  }
+
+  .rain-hourly-stats dd {
+    font-size: 20px;
+  }
+}

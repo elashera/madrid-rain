@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { getRainDay } from './weather-detail.mjs';
 
 const TIMEZONE = 'Europe/Madrid';
 const DAY = 86_400_000;
@@ -10,6 +11,11 @@ const assets = new Map([
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/explore.js', ['explore.js', 'text/javascript; charset=utf-8']],
+  ['/explore.css', ['explore.css', 'text/css; charset=utf-8']],
+  ['/insights.js', ['insights.js', 'text/javascript; charset=utf-8']],
+  ['/insights.css', ['insights.css', 'text/css; charset=utf-8']],
+  ['/data/madrid.geojson', ['data/madrid.geojson', 'application/geo+json; charset=utf-8']],
 ]);
 
 function madridToday() {
@@ -97,13 +103,16 @@ const server = createServer(async (request, response) => {
   };
   try {
     const url = new URL(request.url, 'http://localhost');
-    if (url.pathname === '/api/rain' && request.method !== 'GET') {
+    if ((url.pathname === '/api/rain' || url.pathname === '/api/rain/day') && request.method !== 'GET') {
       response.setHeader('Allow', 'GET');
       return json(405, { error: 'Use GET to read rainfall data.' });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.setHeader('Allow', 'GET, HEAD');
       return json(405, { error: 'Use GET to read this resource.' });
+    }
+    if (url.pathname === '/api/rain/day') {
+      return json(200, await getRainDay(url.searchParams.get('date')));
     }
     if (url.pathname === '/api/rain') {
       const today = madridToday();
@@ -121,7 +130,7 @@ const server = createServer(async (request, response) => {
     response.end(request.method === 'HEAD' ? undefined : contents);
   } catch (error) {
     console.error('[madrid-rain]', error.message);
-    json(error.status ?? 502, { error: error.status === 503 ? 'The weather archive is busy. Please wait a moment and try again.' : 'The weather archive is unavailable. Please try again shortly.' });
+    json(error.status ?? 502, { error: error.status === 400 ? 'Choose a valid historical date within the published archive.' : error.status === 503 ? 'The weather archive is busy. Please wait a moment and try again.' : 'The weather archive is unavailable. Please try again shortly.' });
   }
 });
 

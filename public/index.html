@@ -13,6 +13,8 @@ FORM: Meteorological atlas, grounded direction 4; seed 3edad988. Persistent key 
   <title>Madrid Rain — A year, drop by drop</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/explore.css">
+  <link rel="stylesheet" href="/insights.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -28,6 +30,7 @@ FORM: Meteorological atlas, grounded direction 4; seed 3edad988. Persistent key 
         <div><p class="place">Madrid, Spain <span aria-hidden="true">·</span> 40.42° N, 3.70° W</p><h1>A year, drop by drop.</h1><p class="intro">The days it rained. And all the days in between.</p></div>
         <div class="year-control"><label for="year">Explore a year</label><div class="year-input"><button id="previous" aria-label="Previous year" disabled>←</button><select id="year" aria-label="Year" disabled><option>Loading…</option></select><button id="next" aria-label="Next year" disabled>→</button></div></div>
       </div>
+      <nav class="section-nav" aria-label="Rainfall views"><a href="#atlas">Year at a glance</a><a href="#rain-explorer">Hours &amp; map</a><a href="#annual-insights">Patterns &amp; records</a><a href="#method">Data sources</a></nav>
       <div id="notice" class="notice" role="status" aria-live="polite">Opening the weather archive…</div>
       <div id="error" class="error" role="alert" hidden><div><strong>The archive is taking a rain check.</strong><p id="error-message"></p></div><button id="retry">Try again <span aria-hidden="true">↻</span></button></div>
       <div class="atlas" id="atlas" aria-busy="true">
@@ -45,11 +48,13 @@ FORM: Meteorological atlas, grounded direction 4; seed 3edad988. Persistent key 
           <div class="section-heading"><div><h2 id="calendar-title">The shape of the year</h2><p>One square, one day. Deeper blue, more rain.</p></div><span id="period" class="period">Historical archive</span></div>
           <div id="calendar" class="calendar" tabindex="-1"></div>
           <div class="legend" aria-label="Daily rainfall legend"><span><i class="dry"></i>Under 0.1 mm</span><span><i class="light"></i>0.1–&lt;1 mm</span><span><i class="medium"></i>1–&lt;5 mm</span><span><i class="heavy"></i>5–&lt;15 mm</span><span><i class="intense"></i>15+ mm</span><span><i class="missing"></i>No data / pending</span><span><i class="future"></i>Future</span></div>
-          <div class="day-detail"><span class="detail-mark" aria-hidden="true">↳</span><div><strong id="detail-date">Look a little closer.</strong><p id="detail-rain">Select a day to see its rainfall. Use arrow keys within a month.</p></div></div>
+          <div class="day-detail"><span class="detail-mark" aria-hidden="true">↳</span><div><strong id="detail-date">Look a little closer.</strong><p id="detail-rain">Use arrow keys to inspect days. Click or press Enter to explore their hours.</p></div><button type="button" id="explore-day" class="detail-open" disabled>Explore this day ↗</button></div>
         </section>
       </div>
+      <section id="rain-explorer" class="rain-explorer"></section>
       <section class="monthly-section" aria-labelledby="monthly-title"><div class="section-heading"><div><h2 id="monthly-title">Rain has its seasons.</h2><p>Total rainfall by month <span aria-hidden="true">·</span> millimetres</p></div><p id="monthly-note" class="period">Available days only</p></div><div id="monthly" class="monthly-chart" aria-label="Monthly rainfall totals"></div></section>
-      <section class="method" id="method"><div><span class="method-label">A note on the numbers</span><h2>A weather record.<br>Not a forecast.</h2></div><div class="method-copy"><p>Daily rain estimates for central Madrid from <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noreferrer">Open-Meteo</a>, using the ERA5 reanalysis model. These are historical estimates for a grid cell, not certified measurements from a weather station or every neighbourhood.</p><p>A rainy day has at least <strong id="method-threshold">0.1 mm</strong> of rain. Snow is excluded. Dates follow Madrid’s local time. ERA5 arrives about five days late; this app leaves a six-day buffer and never treats missing records as dry days.</p><p class="source-meta" id="source-meta">Source: Open-Meteo · Copernicus / ECMWF ERA5 · CC BY 4.0</p><a id="source-link" hidden target="_blank" rel="noreferrer">View the source data ↗</a></div></section>
+      <section id="annual-insights" class="annual-insights"></section>
+      <section class="method" id="method"><div><span class="method-label">A note on the numbers</span><h2>A weather record.<br>Not a forecast.</h2></div><div class="method-copy"><p>Daily rain estimates for central Madrid from <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noreferrer">Open-Meteo</a>, using the ERA5 reanalysis model. These are historical estimates for a grid cell, not certified measurements from a weather station or every neighbourhood.</p><p>A rainy day has at least <strong id="method-threshold">0.1 mm</strong> of rain. Snow is excluded. Dates follow Madrid’s local time. ERA5 arrives about five days late; this app leaves a six-day buffer and never treats missing records as dry days.</p><p>The hourly explorer uses ECMWF IFS (about 9 km) from 2 January 2017, and a central ERA5 sample for older dates. Its totals can differ from the annual ERA5 series. Hours are converted from UTC to Madrid local time; each bar is rainfall over that interval, not an instantaneous reading. Map dots show actual model grid centres, not stations or district-wide measurements. The current municipal boundary is context, not a historical rainfall footprint.</p><p class="source-meta" id="source-meta">Source: Open-Meteo · Copernicus / ECMWF ERA5 · CC BY 4.0</p><a id="source-link" hidden target="_blank" rel="noreferrer">View the source data ↗</a></div></section>
     </main>
     <footer><span>Made for looking back, not guessing ahead.</span><span>Madrid Rain <span aria-hidden="true">↗</span></span></footer>
   </div>

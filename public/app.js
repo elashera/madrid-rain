@@ -1,4 +1,15 @@
+import { createExplorer } from './explore.js';
+import { renderInsights } from './insights.js';
+
 const $ = (id) => document.getElementById(id);
+const explorer = createExplorer($('rain-explorer'));
+function openDetail(date) {
+  explorer.openDate(date);
+  $('rain-explorer').scrollIntoView({ behavior: 'auto', block: 'start' });
+  const heading = $('rain-explorer-title');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const currentYear = Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(new Date()));
 const state = { year: currentYear, threshold: 0.1, data: null, selected: null, loading: false };
@@ -39,6 +50,8 @@ function selectDay(button, day, date) {
   button.tabIndex = 0;
   button.setAttribute('aria-pressed', 'true');
   state.selected = date;
+  explorer.selectDate(date);
+  $('explore-day').disabled = !known(day) || date < '1940-01-02';
   $('detail-date').textContent = dateLabel(date, true);
   $('detail-rain').textContent = statusFor(day, date);
   document.querySelectorAll('.month-detail').forEach((node) => node.remove());
@@ -79,7 +92,10 @@ function renderCalendar() {
       button.setAttribute('aria-label', label);
       button.title = label;
       if (known(day) && day.rain >= 0.1 && !isRainy(day)) button.classList.add('below-threshold');
-      button.addEventListener('click', () => selectDay(button, day, date));
+      button.addEventListener('click', () => {
+        selectDay(button, day, date);
+        if (known(day) && date >= '1940-01-02') openDetail(date);
+      });
       button.addEventListener('focus', () => selectDay(button, day, date));
       if (state.selected === date) { button.tabIndex = 0; button.setAttribute('aria-pressed', 'true'); }
       days.append(button);
@@ -151,6 +167,7 @@ function render() {
   $('source-meta').textContent = `Source: Open-Meteo · Copernicus / ECMWF ERA5 · CC BY 4.0${data?.fetchedAt ? ` · Retrieved ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Madrid' }).format(new Date(data.fetchedAt))} (Madrid)` : ''}`;
   renderCalendar();
   renderMonthly();
+  renderInsights($('annual-insights'), data, state.threshold, openDetail);
 }
 function validateData(data, year) {
   const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -172,6 +189,8 @@ function validateData(data, year) {
     (day.rain === null || (known(day) && day.rain >= 0)));
 }
 async function load() {
+  explorer.setArchive(null);
+  $('explore-day').disabled = true;
   controls();
   // Keep one request alive and collapse intermediate choices into the latest year.
   // Aborting the browser alone would leave the server's upstream job running.
@@ -193,7 +212,7 @@ async function load() {
   $('atlas').setAttribute('aria-busy', 'true');
   $('notice').textContent = `Opening the ${year} weather archive…`;
   $('detail-date').textContent = 'Look a little closer.';
-  $('detail-rain').textContent = 'Select a day to see its rainfall. Use arrow keys within a month.';
+  $('detail-rain').textContent = 'Use arrow keys to inspect days. Click or press Enter to explore their hours.';
   render();
   try {
     const response = await fetch(`/api/rain?year=${year}`, { signal: controller.signal });
@@ -205,6 +224,7 @@ async function load() {
     if (!validateData(data, year)) throw new Error('The archive returned an unexpected response. Please try again.');
     state.data = data;
     render();
+    explorer.setArchive(data);
     const valid = data.days.filter(known).length;
     const missing = data.days.length - valid;
     $('notice').textContent = `${data.stale ? 'Saved copy · provider unavailable · ' : ''}${data.through ? `Archive through ${dateLabel(data.through, true)} · ${valid} days with data${missing ? ` · ${missing} missing` : ''}` : 'This year’s records have not been published yet.'} · Updated with a six-day buffer.`;
@@ -232,4 +252,5 @@ $('previous').addEventListener('click', () => { if (state.year > 1940) { state.y
 $('next').addEventListener('click', () => { if (state.year < currentYear) { state.year++; load(); } });
 $('threshold').addEventListener('change', () => { state.threshold = Number($('threshold').value); render(); });
 $('retry').addEventListener('click', load);
+$('explore-day').addEventListener('click', () => { if (state.selected) openDetail(state.selected); });
 load();

@@ -21,3 +21,6 @@ Year selector with previous/next controls; native threshold selector; day inspec
 
 ## Adaptation
 At 1100px, the calendar uses two columns. At 760px, the summary becomes a two-column band above the calendar. Below 600px the calendar uses one column with readable day targets; at 430px the monthly chart wraps into six columns. No horizontal scrolling is required by design; rendered acceptance remains pending at user request.
+
+## Expanded explorer
+Preserve the annual atlas and add a distinct hourly workbench between it and monthly totals. A date toolbar leads into interval bars and a cumulative trace; geographic model samples share a day/hour selector and an accessible table. Real geographic geometry is neutral context, and data markers are the only rainfall claims. Missing values use explicit empty states rather than blue zero values. Labels retain dates, model, units, coverage and resolution. Annual patterns use a continuous cumulative chart alongside a ranked list, not a generic card grid. Tables remain horizontally scrollable on small screens while controls stack. No external map tiles or dependencies.
